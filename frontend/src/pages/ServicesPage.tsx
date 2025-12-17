@@ -160,71 +160,10 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ setSearchCount }) => {
           </Col>
         </Row>
 
-        {/* <Row className="mb-3">
-          <Col md={6}>
-            <Form.Group controlId="minPrice">
-              <Form.Label>Минимальная цена</Form.Label>
-              <Form.Control
-                type="number"
-                name="minPrice"
-                placeholder="От..."
-                value={tempFilters.minPrice || ''}
-                onChange={handleFilterChange}
-                min="0"
-                step="0.01"
-              />
-            </Form.Group>
-          </Col>
-          <Col md={6}>
-            <Form.Group controlId="maxPrice">
-              <Form.Label>Максимальная цена</Form.Label>
-              <Form.Control
-                type="number"
-                name="maxPrice"
-                placeholder="До..."
-                value={tempFilters.maxPrice || ''}
-                onChange={handleFilterChange}
-                min="0"
-                step="0.01"
-              />
-            </Form.Group>
-          </Col>
-        </Row> */}
-
-        {/* <Row className="mb-4">
-          <Col md={6}>
-            <Form.Group controlId="startDate">
-              <Form.Label>Дата начала</Form.Label>
-              <Form.Control
-                type="date"
-                name="startDate"
-                value={tempFilters.startDate || ''}
-                onChange={handleFilterChange}
-              />
-            </Form.Group>
-          </Col>
-          <Col md={6}>
-            <Form.Group controlId="endDate">
-              <Form.Label>Дата окончания</Form.Label>
-              <Form.Control
-                type="date"
-                name="endDate"
-                value={tempFilters.endDate || ''}
-                onChange={handleFilterChange}
-              />
-            </Form.Group>
-          </Col>
-        </Row> */}
-
         <Row className="mb-4">
-          <Col md={6}>
-            <Button variant="primary" type="submit" className="w-100">
+          <Col md={12}>
+            <Button variant="primary" type="submit" className="w-100" >
               Применить фильтры
-            </Button>
-          </Col>
-          <Col md={6}>
-            <Button variant="secondary" onClick={handleResetFilters} className="w-100">
-              Сбросить фильтры
             </Button>
           </Col>
         </Row>

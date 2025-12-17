@@ -204,9 +204,9 @@ const ModeratorPage: React.FC = () => {
                 </Form.Group>
               </Col>
             </Row>
-            <Button variant="secondary" size="sm" onClick={resetFilters}>
+            {/* <Button variant="secondary" size="sm" onClick={resetFilters}>
               Сбросить фильтры
-            </Button>
+            </Button> */}
           </Form>
         </Col>
       </Row>
