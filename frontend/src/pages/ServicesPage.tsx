@@ -3,50 +3,25 @@ import { Container, Row, Col, Form, Button, Card, Spinner } from 'react-bootstra
 import { useNavigate } from 'react-router-dom';
 import type { Service, ServiceFilter } from '../types/Service';
 import { mockServices } from '../data/mockServices';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { setFilters } from '../store/filtersSlice';
 
 const DEFAULT_IMAGE = "/static/img/1.png";
 
-interface ServicesPageProps {
-  searchCount: number;
-  setSearchCount: React.Dispatch<React.SetStateAction<number>>;
-}
-
-const ServicesPage: React.FC<ServicesPageProps> = ({ setSearchCount }) => {
+const ServicesPage: React.FC = () => {
   const [services, setServices] = useState<Service[]>([]);
+  const [filteredServices, setFilteredServices] = useState<Service[]>([]);
+  
+  const [filters, setFilters] = useState<ServiceFilter>({
+    query: ''
+  });
+  
   const [loading, setLoading] = useState<boolean>(true);
   const navigate = useNavigate();
-  const appliedFilters = useAppSelector((state) => state.filters.filters);
-  const dispatch = useAppDispatch();
-  const [tempFilters, setTempFilters] = useState<ServiceFilter>(appliedFilters);
 
   useEffect(() => {
     const fetchServices = async () => {
       setLoading(true);
       try {
-        const params = new URLSearchParams();
-
-        if (appliedFilters.query) {
-          params.append('query', appliedFilters.query);
-        }
-        if (appliedFilters.minPrice !== undefined && appliedFilters.minPrice !== null) {
-          params.append('minPrice', appliedFilters.minPrice.toString());
-        }
-        if (appliedFilters.maxPrice !== undefined && appliedFilters.maxPrice !== null) {
-          params.append('maxPrice', appliedFilters.maxPrice.toString());
-        }
-        if (appliedFilters.startDate) {
-          params.append('startDate', appliedFilters.startDate);
-        }
-        if (appliedFilters.endDate) {
-          params.append('endDate', appliedFilters.endDate);
-        }
-
-        const queryString = params.toString();
-        const url = queryString ? `/api?${queryString}` : '/api';
-
-        const response = await fetch(url, {
+        const response = await fetch('/api', {
           method: 'GET',
           headers: { 'Content-Type': 'application/json' },
         });
@@ -71,56 +46,40 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ setSearchCount }) => {
       } catch (err) {
         console.error('Error fetching services:', err);
         console.log('Using mock data as fallback');
-
-        let filteredMock = [...mockServices];
-
-        if (appliedFilters.query) {
-          const query = appliedFilters.query.toLowerCase();
-          filteredMock = filteredMock.filter(service =>
-            service.title.toLowerCase().includes(query) ||
-            service.shortDescription.toLowerCase().includes(query) ||
-            service.description.toLowerCase().includes(query)
-          );
-        }
-
-        if (appliedFilters.minPrice !== undefined && appliedFilters.minPrice !== null) {
-          filteredMock = filteredMock.filter(service => service.price >= Number(appliedFilters.minPrice));
-        }
-
-        if (appliedFilters.maxPrice !== undefined && appliedFilters.maxPrice !== null) {
-          filteredMock = filteredMock.filter(service => service.price <= Number(appliedFilters.maxPrice));
-        }
-
-        setServices(filteredMock);
+        setServices(mockServices);
       } finally {
         setLoading(false);
       }
     };
 
     fetchServices();
-  }, [appliedFilters]); 
+  }, []);
+
+  useEffect(() => {
+    let result = [...services];
+
+    if (filters.query) {
+      const query = filters.query.toLowerCase();
+      result = result.filter(service =>
+        service.title.toLowerCase().includes(query) ||
+        service.shortDescription.toLowerCase().includes(query) ||
+        service.description.toLowerCase().includes(query)
+      );
+    }
+    setFilteredServices(result);
+  }, [filters, services]);
 
   const handleFilterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setTempFilters(prev => ({ ...prev, [name]: value === '' ? undefined : value }));
+    setFilters(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    dispatch(setFilters(tempFilters));
-    setSearchCount(prevCount => prevCount + 1);
   };
 
   const handleResetFilters = () => {
-    const emptyFilters: ServiceFilter = {
-      query: '',
-      minPrice: undefined,
-      maxPrice: undefined,
-      startDate: undefined,
-      endDate: undefined
-    };
-    setTempFilters(emptyFilters);
-    dispatch(setFilters(emptyFilters));
+    setFilters({ query: '' });
   };
 
   const handleViewDetails = (id: number) => {
@@ -144,30 +103,26 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ setSearchCount }) => {
 
   return (
     <Container className="mt-4">
-      <Form onSubmit={handleSearch}>
-        <Row className="mb-3">
-          <Col md={12}>
+      <Row className="mb-4">
+        <Col md={8}>
+          <Form onSubmit={handleSearch}>
             <Form.Group controlId="searchQuery">
-              <Form.Label>Поиск по названию</Form.Label>
               <Form.Control
                 type="text"
                 name="query"
-                placeholder="Найти по названию..."
-                value={tempFilters.query || ''}
+                placeholder="Найти..."
+                value={filters.query || ''}
                 onChange={handleFilterChange}
               />
             </Form.Group>
-          </Col>
-        </Row>
-
-        <Row className="mb-4">
-          <Col md={12}>
-            <Button variant="primary" type="submit" className="w-100" >
-              Применить фильтры
-            </Button>
-          </Col>
-        </Row>
-      </Form>
+          </Form>
+        </Col>
+        <Col md={2}>
+          <Button variant="primary" onClick={handleSearch} className="w-100">
+            Поиск
+          </Button>
+        </Col>
+      </Row>
 
       <Row className="mb-4">
         <Col className="text-end">
@@ -178,8 +133,8 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ setSearchCount }) => {
       </Row>
 
       <Row>
-        {services.map(service => (
-          <Col xs={12} sm={6} md={4} lg={3} key={service.id} className="mb-4">
+        {filteredServices.map(service => (
+          <Col md={4} key={service.id} className="mb-4">
             <Card className="service-card">
               <Card.Img 
                 variant="top" 

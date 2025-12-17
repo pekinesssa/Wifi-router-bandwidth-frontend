@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Spinner, Alert } from 'react-bootstrap';
-import { useParams } from 'react-router-dom';
+import { Container, Row, Col, Button, Spinner, Alert } from 'react-bootstrap';
+import { useParams, useNavigate } from 'react-router-dom';
 import type { Service } from '../types/Service';
 import { mockServices } from '../data/mockServices';
 
 const ServiceDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [service, setService] = useState<Service | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -57,6 +58,10 @@ const ServiceDetailPage: React.FC = () => {
     fetchService();
   }, [id]);
 
+  const handleGoBack = () => {
+    navigate(-1);
+  };
+
   if (loading) {
     return (
       <Container className="mt-4">
@@ -107,10 +112,10 @@ const ServiceDetailPage: React.FC = () => {
       </Button> */}
 
       <Row>
-        <Col xs={12}>
+        <Col md={12}>
           <div className="card mb-4">
             <div className="row g-0">
-              <div className="col-12 col-md-5">
+              <div className="col-md-5">
                 <img 
                   src={service.imageUrl || "/static/img/default-service.png"} 
                   alt={service.title}
@@ -118,7 +123,7 @@ const ServiceDetailPage: React.FC = () => {
                   style={{ width: '100%', height: '400px', objectFit: 'cover' }}
                 />
               </div>
-              <div className="col-12 col-md-7">
+              <div className="col-md-7">
                 <div className="card-body">
                   <h1 className="card-title">{service.title}</h1>
                   <p className="card-text">{service.description}</p>

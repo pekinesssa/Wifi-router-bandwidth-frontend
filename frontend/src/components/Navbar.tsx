@@ -2,12 +2,7 @@ import React from 'react';
 import { Container, Nav, Navbar as BootstrapNavbar } from 'react-bootstrap';
 import { LinkContainer } from 'react-router-bootstrap';
 
-
-interface NavbarProps {
-  searchCount: number;
-}
-
-const Navbar: React.FC<NavbarProps> = ({ searchCount }) => {
+const Navbar: React.FC = () => {
   return (
     <BootstrapNavbar bg="light" expand="lg" className="mb-4">
       <Container>
@@ -27,12 +22,6 @@ const Navbar: React.FC<NavbarProps> = ({ searchCount }) => {
             <LinkContainer to="/services">
               <Nav.Link>Услуги</Nav.Link>
             </LinkContainer>
-            <LinkContainer to="/moderator">
-              <Nav.Link>Модератор</Nav.Link>
-            </LinkContainer>
-          </Nav>
-          <Nav>
-            <Nav.Link disabled>Поисков: {searchCount}</Nav.Link>
           </Nav>
         </BootstrapNavbar.Collapse>
       </Container>

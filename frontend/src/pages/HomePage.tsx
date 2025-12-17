@@ -14,7 +14,7 @@ const HomePage: React.FC = () => {
       </div>
 
       <Row>
-        <Col xs={12} md={6}>
+        <Col md={6}>
           <div className="filter-section">
             <h2>Наши услуги</h2>
             <p>
@@ -28,7 +28,7 @@ const HomePage: React.FC = () => {
             </ul>
           </div>
         </Col>
-        <Col xs={12} md={6}>
+        <Col md={6}>
           <div className="filter-section">
             <h2>Почему выбирают нас?</h2>
             <p>
@@ -47,7 +47,7 @@ const HomePage: React.FC = () => {
       </Row>
 
       <Row className="mt-5">
-        <Col xs={12}>
+        <Col>
           <div className="filter-section text-center">
             <h2>Готовы начать?</h2>
             <p className="mb-4">

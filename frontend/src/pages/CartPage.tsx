@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Button, Form } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import type { Service } from '../types/Service';
 import { mockCartItems, type CartItem } from '../data/mockCartItems';
 
 const CartPage: React.FC = () => {
